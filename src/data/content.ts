@@ -134,8 +134,8 @@ export const projects = [
   },
   {
     name: 'Chemistry Agent',
-    description: 'A science agent built with the FutureHouse Aviary and LDP (Language Decision Processes) frameworks, capable of solving GCSE-level chemistry problems. The agent selects domain-specific tools, maintains a reasoning chain across calls, and evaluates multi-step calculations.',
-    tags: ['Python', 'AI Agents', 'FutureHouse', 'LDP', 'Chemistry'],
+    description: 'A multi-agent chemistry problem solver built on Claude with the Anthropic SDK, spanning GCSE to intro-university level. A planner decomposes each problem, a solver executes every calculation through 39 domain-specific tools, and an independent verifier audits the answer before it is shown — with unit-aware tolerant scoring and a benchmarking harness reporting accuracy, cost, and tool usage.',
+    tags: ['Python', 'AI Agents', 'Claude', 'Anthropic SDK', 'Chemistry'],
     href: 'https://github.com/stacyshcherbakova/chemistry-agent',
   },
 ];
