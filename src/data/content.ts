@@ -121,12 +121,6 @@ export const projects = [
     href: 'https://github.com/stacyshcherbakova/benchgraph',
   },
   {
-    name: 'Genome Minimizer 2 UI',
-    description: 'A local interface for running the genome-minimizer-2 pipeline, inspecting logs, and browsing generated artifacts.',
-    tags: ['React', 'FastAPI', 'Synthetic Biology'],
-    href: 'https://github.com/stacyshcherbakova/genome-minimizer-ui',
-  },
-  {
     name: 'Genome Minimizer 2',
     description: "Master's thesis work on building a VAE model to generate new bacterial genomes and additional pipelines to assess genome viability.",
     tags: ['VAEs', 'Research Software', 'Synthetic Biology'],
@@ -137,6 +131,12 @@ export const projects = [
     description: 'A multi-agent chemistry problem solver built on Claude with the Anthropic SDK, spanning GCSE to intro-university level. A planner decomposes each problem, a solver executes every calculation through 39 domain-specific tools, and an independent verifier audits the answer before it is shown — with unit-aware tolerant scoring and a benchmarking harness reporting accuracy, cost, and tool usage.',
     tags: ['Python', 'AI Agents', 'Claude', 'Anthropic SDK', 'Chemistry'],
     href: 'https://github.com/stacyshcherbakova/chemistry-agent',
+  },
+  {
+    name: 'Week Wallpaper',
+    description: 'A macOS app that turns your week into your desktop: meetings synced from Apple Calendar plus personal to-dos, rendered as a high-resolution wallpaper in four switchable designs and set via AppleScript.',
+    tags: ['Python', 'Streamlit', 'macOS', 'Design'],
+    href: 'https://github.com/stacyshcherbakova/week-wallpaper',
   },
 ];
 
