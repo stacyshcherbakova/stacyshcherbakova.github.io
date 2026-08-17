@@ -41,11 +41,11 @@ export const experience: ExperienceItem[] = [
     org: 'Institute of Cancer Research',
     dates: 'October 2024 – Present',
     bullets: [
-      'Partnered directly with researchers to gather requirements and develop software solutions supporting cancer research, ranging from data-processing pipelines to full-stack Flask/MySQL web applications.',
-      'Built and maintained deployment infrastructure for internal research applications using Docker, NGINX, MySQL, and CI/CD automation.',
-      'Optimised computational performance of large-scale workflows, reducing HPC resource usage and improving reproducibility for publication-ready analyses.',
-      'Delivered Carpentries-style training and provided ongoing support in software engineering best practices, code optimisation, and effective use of HPC environments.',
-      'Created written and video tutorials (YouTube) to help researchers run software on the Alma HPC cluster at ICR.',
+      'Design and maintain deployment infrastructure for internal web applications using Docker, NGINX, GitLab CI/CD, and Linux, standardising how services are built, tested, and shipped across teams.',
+      'Manage server infrastructure spanning ShinyProxy, Docker/Harbor registries, and SSO integration (LDAP/Entra ID), supporting reliable multi-tenant access to internal tools.',
+      'Automated container deployment with a webhook service that pulls and redeploys images on push to the Harbor registry, removing a manual step from releases.',
+      'Built and shipped full-stack web applications (Python/Flask, FastAPI) end-to-end, from requirements gathering with non-technical stakeholders through to deployment and ongoing support.',
+      'Act as the direct technical point of contact for researchers using HPC infrastructure, resolving deployment issues, debugging pipelines, and optimising resource usage on shared compute systems.',
     ],
   },
   {
