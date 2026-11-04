@@ -80,9 +80,16 @@ export function CvPage() {
 
         <section className="item-card">
           <strong>Technical skills</strong>
-          <div className="tag-row spaced-row">
-            {skills.map((skill) => (
-              <span key={skill} className="tag">{skill}</span>
+          <div className="skill-groups">
+            {skills.map(({ group, items }) => (
+              <div key={group} className="skill-group">
+                <p className="skill-group-label">{group}</p>
+                <div className="tag-row">
+                  {items.map((skill) => (
+                    <span key={skill} className="tag">{skill}</span>
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
         </section>

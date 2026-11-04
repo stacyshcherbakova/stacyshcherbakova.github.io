@@ -3,16 +3,16 @@ export const site = {
   title: 'Research Software Engineer',
   tagline: 'Building software @ The Institute of Cancer Reseach',
   intro:
-    'Research Software Engineer focused on accelerating biological discovery through AI since 2022, with a strong biomedical foundation. Experienced in collaborating closely with researchers to develop and deploy scalable computational tools for genomics and cancer research, from HPC-enabled pipelines to full-stack applications. Skilled in Python, machine learning, containerized infrastructure, CI/CD automation, and interdisciplinary teamwork.',
-  currently: 'Leading and organising events for Nucleate UK — most recently Material Hack.',
+    'Software engineer who works directly with non-technical users and ships to production: since 2022, scoping problems with researchers, building full-stack applications, deploying them behind enterprise single sign-on, and staying on as their technical contact. In my own projects I build LLM agents with tool use and the evals needed to trust them.',
+  currently: 'Leading and organising events for Nucleate UK — currently organising EcoHack, following Material Hack.',
   interests: 'Passionate about AI for science — using machine learning to accelerate scientific discovery, particularly in biology and medicine. Keen to contribute to and grow the AI for science and biotech community.',
   location: 'London, UK',
   contact: {
-    email: 'stacy.shcherbakova@icr.ac.uk',
+    email: 'stacyshcherbakova@gmail.com',
     socials: [
-      { label: 'Email', href: 'mailto:stacy.shcherbakova@icr.ac.uk' },
+      { label: 'Email', href: 'mailto:stacyshcherbakova@gmail.com' },
       { label: 'GitHub', href: 'https://github.com/stacyshcherbakova' },
-      { label: 'LinkedIn', href: 'https://www.linkedin.com/in/stacy-shcherbakova-684552127/' },
+      { label: 'LinkedIn', href: 'https://www.linkedin.com/in/stacyshcherbakova/' },
       { label: 'X', href: 'https://x.com/segvoid' },
       { label: 'ORCID', href: 'https://orcid.org/0009-0002-1139-6787' },
     ],
@@ -41,11 +41,10 @@ export const experience: ExperienceItem[] = [
     org: 'Institute of Cancer Research',
     dates: 'October 2024 – Present',
     bullets: [
-      'Design and maintain deployment infrastructure for internal web applications using Docker, NGINX, GitLab CI/CD, and Linux, standardising how services are built, tested, and shipped across teams.',
-      'Manage server infrastructure spanning ShinyProxy, Docker/Harbor registries, and SSO integration (LDAP/Entra ID), supporting reliable multi-tenant access to internal tools.',
-      'Automated container deployment with a webhook service that pulls and redeploys images on push to the Harbor registry, removing a manual step from releases.',
-      'Built and shipped full-stack web applications (Python/Flask, FastAPI) end-to-end, from requirements gathering with non-technical stakeholders through to deployment and ongoing support.',
-      'Act as the direct technical point of contact for researchers using HPC infrastructure, resolving deployment issues, debugging pipelines, and optimising resource usage on shared compute systems.',
+      'Sole technical point of contact for the 230 researchers who used the institute’s Alma HPC cluster in the past year: resolve deployment and pipeline issues, optimise resource usage, and turn recurring requests into tooling.',
+      'Shipped three internal applications end to end (FastAPI, Flask, Streamlit, React/TypeScript, SQL, Docker), from requirements gathering with non-technical researchers to deployment and support, including FluxAtlas, a research application that contributed to a publication on which I am a named author.',
+      'Built Green Alma, an internally deployed service that estimates the energy and carbon footprint of HPC jobs from SLURM accounting data; used as evidence for the institute’s Green DiSC Bronze sustainability award, presented as a poster at Step Up RSE, and now being extended into compute-budget monitoring for the cluster.',
+      'Sole operator of around 50 containerised applications inside a locked-down institutional network behind LDAP and Microsoft Entra ID (Azure) single sign-on, and cut releases from up to an hour of manual steps to a git push by setting up CI/CD runners on GitHub and internally hosted GitLab: images go to Docker Hub or an internal Harbor registry, and servers pull them automatically, first via a webhook service, now via ShinyProxy.',
     ],
   },
   {
@@ -54,7 +53,8 @@ export const experience: ExperienceItem[] = [
     dates: 'April 2026 – Present',
     bullets: [
       'Lead and help organise events for Nucleate UK, supporting the biotech and life-sciences founder community in the UK.',
-      'Organised Material Hack, the latest event, coordinating participants and on-the-day logistics.',
+      'Currently organising EcoHack.',
+      'Organised Material Hack, coordinating participants and on-the-day logistics.',
     ],
     images: [
       { src: '/events/material-hack-1.jpg', alt: 'Material Hack — Nucleate UK team' },
@@ -82,55 +82,90 @@ export const education = [
 ];
 
 export const skills = [
-  'Python (Flask, FastAPI)',
-  'R',
-  'C++',
-  'Julia',
-  'Bash',
-  'SQL',
-  'Git',
-  'CI/CD (GitLab runners, automated testing/deployment)',
-  'HPC',
-  'SLURM',
-  'Docker',
-  'Linux',
-  'Virtual Machines',
-  'Data Analysis',
-  'Machine Learning (VAEs, GANs)',
-  'Data Structures & Algorithms',
+  {
+    group: 'Languages',
+    items: ['Python', 'TypeScript/JavaScript', 'Swift', 'SQL', 'Bash', 'R'],
+  },
+  {
+    group: 'AI and ML',
+    items: [
+      'Claude API (tool use, structured outputs, prompt caching)',
+      'Multi-agent systems',
+      'Eval design',
+      'PyTorch',
+      'scikit-learn',
+      'CatBoost',
+      'Hugging Face',
+      'LoRA fine-tuning',
+    ],
+  },
+  {
+    group: 'Full stack',
+    items: ['FastAPI', 'Flask', 'Streamlit', 'REST APIs', 'React', 'PostgreSQL', 'MySQL', 'SQLAlchemy', 'pandas', 'Polars'],
+  },
+  {
+    group: 'Deployment',
+    items: [
+      'Docker',
+      'Harbor',
+      'NGINX',
+      'ShinyProxy',
+      'Linux',
+      'GitLab CI/CD',
+      'GitHub Actions',
+      'LDAP and Microsoft Entra ID SSO',
+      'SLURM',
+      'Nextflow',
+    ],
+  },
 ];
 
 export const publications = [
   {
+    title: 'FluxAtlas is a pan-cancer metabolic flux atlas that identifies tumor-selective dependencies and prognostic biomarkers (2026)',
+    note: 'Co-author — Cell Reports',
+    href: 'https://www.sciencedirect.com/science/article/pii/S2211124726011071',
+  },
+  {
     title: 'Designing minimal E. coli genomes using variational autoencoders (2024)',
-    note: 'First author — Submitted to Cell Systems',
+    note: 'First author — Accepted at Cell Systems',
     href: 'https://www.biorxiv.org/content/10.1101/2024.10.22.619620v2',
   },
   {
     title: 'Generative design and construction of functional plasmids with a DNA language model (2025)',
-    note: 'Co-author — Submitted to Nature Biotechnology',
+    note: 'Co-author — preprint',
     href: 'https://www.biorxiv.org/content/10.64898/2025.12.06.692736v1',
   },
 ];
 
 export const projects = [
   {
+    name: 'Chemistry Agent',
+    description:
+      'Multi-agent problem solver on the Claude API, in Python: planner, solver and verifier agents, with the solver required to route every calculation through 39 deterministic tools. Built the eval harness before trusting any result: the final suite has 45 problems (some deliberately unanswerable), precision-aware grading, and cost and latency tracking. Showed a smaller solver matched the larger one on all 45 problems at 67–72% of the cost, and that the verifier added 12% to the cost with no measurable gain on the hard set. 412 tests and CI.',
+    tags: ['Python', 'Claude API', 'Multi-agent', 'Evals', 'Chemistry'],
+    href: 'https://github.com/stacyshcherbakova/chemistry-agent',
+  },
+  {
     name: 'BenchGraph',
-    description: 'Building a competitive open-source alternative to commercial scientific graphing and statistics software.',
-    tags: ['Open Source', 'Data Visualisation', 'Statistics'],
+    description:
+      'Open-source, local-first statistics and plotting app for researchers on macOS: a Swift library, CLI and SwiftUI app, with 156 tests and every statistical test checked against SciPy. Built solo from architecture and implementation to a demo with prospective researcher users that shaped the roadmap; approaching MVP.',
+    tags: ['Swift', 'SwiftUI', 'Statistics', 'Open Source'],
     href: 'https://github.com/stacyshcherbakova/benchgraph',
   },
   {
-    name: 'Genome Minimizer 2',
-    description: "Master's thesis work on building a VAE model to generate new bacterial genomes and additional pipelines to assess genome viability.",
-    tags: ['VAEs', 'Research Software', 'Synthetic Biology'],
-    href: 'https://github.com/ucl-cssb/genome-minimizer-2',
+    name: 'FluxAtlas',
+    description:
+      'Web application for exploring FluxAtlas, a pan-cancer metabolic flux atlas published in Cell Reports (2026). Built and deployed end to end at the Institute of Cancer Research, from requirements gathering with researchers to deployment and support.',
+    tags: ['Research Software', 'Cancer Metabolism', 'Web App'],
+    href: 'https://software.icr.ac.uk/app/flux-atlas',
   },
   {
-    name: 'Chemistry Agent',
-    description: 'A multi-agent chemistry problem solver built on Claude with the Anthropic SDK, spanning GCSE to intro-university level. A planner decomposes each problem, a solver executes every calculation through 39 domain-specific tools, and an independent verifier audits the answer before it is shown — with unit-aware tolerant scoring and a benchmarking harness reporting accuracy, cost, and tool usage.',
-    tags: ['Python', 'AI Agents', 'Claude', 'Anthropic SDK', 'Chemistry'],
-    href: 'https://github.com/stacyshcherbakova/chemistry-agent',
+    name: 'Genome Minimizer 2',
+    description:
+      "Master's thesis work: built the data pipeline and trained variational autoencoders on about 5,500 bacterial genomes to design minimal E. coli genomes, with University of Bristol collaborators testing the designs in silico in their whole-cell model.",
+    tags: ['VAEs', 'Research Software', 'Synthetic Biology'],
+    href: 'https://github.com/ucl-cssb/genome-minimizer-2',
   },
   {
     name: 'Week Wallpaper',
@@ -145,19 +180,19 @@ export const researchProjects = [
     title: "Master's Thesis at Prof. Chris Barnes' Lab",
     dates: 'June 2024 – September 2024',
     description:
-      "Title: Minimal Bacterial Genomes using Generative Machine Learning Model. Working with collaborators at the University of Bristol, built a variational autoencoder (VAE) to generate reduced E. coli genomes, stripped to only essential genes. Outputs were validated using Bristol's whole-cell model. The project resulted in a first-author preprint submitted to Cell Systems. The generative approach developed here directly opened a follow-on direction in plasmid design, subsequently developed into a separate preprint submitted to Nature Biotechnology.",
+      "Title: Minimal Bacterial Genomes using Generative Machine Learning Model. Built the data pipeline and trained variational autoencoders on about 5,500 bacterial genomes to design minimal E. coli genomes; University of Bristol collaborators tested the designs in silico in their whole-cell model. Led to a first-author paper accepted at Cell Systems and a co-authored follow-on on plasmid design with a DNA language model.",
   },
   {
-    title: "Summer Project at Dr. Charles Swanton's Lab",
+    title: "Summer Project at Dr. Charles Swanton's Lab, Francis Crick Institute",
     dates: 'June – July 2023',
     description:
-      'Studied ways of applying autoencoders on genetic data for cancer classification and investigated VAE models on gene expression data. Additionally, pre-processed and organised a 300-page document with cancer gene information into a data frame for use in future diagnostic pipelines.',
+      'Studied ways of applying autoencoders to structural-variation data for cancer classification and investigated VAE models on gene expression data. Additionally, pre-processed and organised a 300-page document with cancer gene information into a data frame for use in future diagnostic pipelines.',
   },
   {
     title: "Bachelor's Thesis at Prof. Chris Barnes' Lab",
     dates: 'September 2022 – March 2023',
     description:
-      'Title: Exploration of Variant Importance in Cancer Diagnostics using Machine Learning. Built a self-supervised machine learning workflow for predicting cancer type from genomic data and analysed the impact of SNVs, CNVs, and SVs on prediction accuracy using gradient-boosted trees with CatBoost.',
+      'Title: Exploration of Variant Importance in Cancer Diagnostics using Machine Learning. Developed gradient-boosted classifiers (CatBoost) that predict cancer type from whole-genome mutation data and quantified how much each class of variant (SNVs, CNVs, SVs) contributes, with F1 scores benchmarked against a published baseline.',
   },
   {
     title: "Summer Project at Prof. Richard Mott's Lab",

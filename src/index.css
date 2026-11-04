@@ -175,6 +175,25 @@ h2 {
   padding: 6px 10px;
 }
 
+/* grouped skills: label column + tag row */
+.skill-groups { margin-top: 24px; }
+
+.skill-group {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 8px 24px;
+  align-items: baseline;
+}
+
+.skill-group + .skill-group { margin-top: 16px; }
+.skill-group .tag-row { margin-top: 0; }
+.item-card .skill-group-label { margin: 0; color: var(--muted); font-size: 0.96rem; }
+
+@media (max-width: 640px) {
+  .skill-group { grid-template-columns: 1fr; }
+  .skill-group + .skill-group { margin-top: 24px; }
+}
+
 /* certificates */
 .certificate-header { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
 .certificate-tag {
