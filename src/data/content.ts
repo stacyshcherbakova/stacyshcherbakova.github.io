@@ -4,7 +4,7 @@ export const site = {
   tagline: 'Building software @ The Institute of Cancer Reseach',
   intro:
     'Software engineer who works directly with non-technical users and ships to production: since 2022, scoping problems with researchers, building full-stack applications, deploying them behind enterprise single sign-on, and staying on as their technical contact. In my own projects I build LLM agents with tool use and the evals needed to trust them.',
-  currently: 'Leading and organising events for Nucleate UK — currently organising EcoHack, following Material Hack.',
+  currently: 'Leading and organising events for Nucleate UK — most recently EcoHack, following Material Hack.',
   interests: 'Passionate about AI for science — using machine learning to accelerate scientific discovery, particularly in biology and medicine. Keen to contribute to and grow the AI for science and biotech community.',
   location: 'London, UK',
   contact: {
@@ -27,12 +27,15 @@ export const cvSummary = {
   contact: 'London, UK · stacy.shcherbakova@icr.ac.uk',
 };
 
+type ExperienceImage = { src: string; alt: string };
+
+type ExperienceBullet = string | { text: string; images?: ExperienceImage[] };
+
 type ExperienceItem = {
   role: string;
   org: string;
   dates: string;
-  bullets: string[];
-  images?: { src: string; alt: string }[];
+  bullets: ExperienceBullet[];
 };
 
 export const experience: ExperienceItem[] = [
@@ -42,9 +45,9 @@ export const experience: ExperienceItem[] = [
     dates: 'October 2024 – Present',
     bullets: [
       'Sole technical point of contact for the 230 researchers who used the institute’s Alma HPC cluster in the past year: resolve deployment and pipeline issues, optimise resource usage, and turn recurring requests into tooling.',
-      'Shipped three internal applications end to end (FastAPI, Flask, Streamlit, React/TypeScript, SQL, Docker), from requirements gathering with non-technical researchers to deployment and support, including FluxAtlas, a research application that contributed to a publication on which I am a named author.',
-      'Built Green Alma, an internally deployed service that estimates the energy and carbon footprint of HPC jobs from SLURM accounting data; used as evidence for the institute’s Green DiSC Bronze sustainability award, presented as a poster at Step Up RSE, and now being extended into compute-budget monitoring for the cluster.',
-      'Sole operator of around 50 containerised applications inside a locked-down institutional network behind LDAP and Microsoft Entra ID (Azure) single sign-on, and cut releases from up to an hour of manual steps to a git push by setting up CI/CD runners on GitHub and internally hosted GitLab: images go to Docker Hub or an internal Harbor registry, and servers pull them automatically, first via a webhook service, now via ShinyProxy.',
+      'Shipped three internal applications end to end (FastAPI, Flask, Streamlit, React/TypeScript, SQL, Docker), from requirements gathering with non-technical researchers to deployment and support. They give researchers across the institute and international collaborators access to the analysis tools behind published papers, including FluxAtlas, which contributed to a co-authored publication.',
+      'Built Green Alma, which turns the cluster’s raw SLURM accounting data into energy and carbon estimates for every job, replacing manual processing of job stats with on-demand lookups; evidence for the institute’s Green DiSC Bronze award, presented as a poster at Step Up RSE, and now being extended into compute-budget monitoring.',
+      'Sole operator of around 50 containerised applications inside a locked-down institutional network behind LDAP and Microsoft Entra ID single sign-on. Cut each release from up to an hour of manual work to a few automated minutes (4–6 releases a month, saving up to ~60 hours a year) by setting up CI/CD runners on GitHub and self-hosted GitLab: images go to Docker Hub or an internal Harbor registry, and ShinyProxy pulls them automatically.',
     ],
   },
   {
@@ -53,13 +56,22 @@ export const experience: ExperienceItem[] = [
     dates: 'April 2026 – Present',
     bullets: [
       'Lead and help organise events for Nucleate UK, supporting the biotech and life-sciences founder community in the UK.',
-      'Currently organising EcoHack.',
-      'Organised Material Hack, coordinating participants and on-the-day logistics.',
-    ],
-    images: [
-      { src: '/events/material-hack-1.jpg', alt: 'Material Hack — Nucleate UK team' },
-      { src: '/events/material-hack-2.jpg', alt: 'Material Hack — networking' },
-      { src: '/events/material-hack-3.jpg', alt: 'Material Hack — audience' },
+      {
+        text: 'Organised EcoHack end to end: scoping the idea and the datasets for the AI track, sponsorship, catering and on-the-day logistics.',
+        images: [
+          { src: '/events/ecohack-1.jpg', alt: 'EcoHack — speaking to participants' },
+          { src: '/events/ecohack-2.jpg', alt: 'EcoHack — group photo' },
+          { src: '/events/ecohack-3.jpg', alt: 'EcoHack — in discussion with attendees' },
+        ],
+      },
+      {
+        text: 'Organised Material Hack, coordinating participants and on-the-day logistics.',
+        images: [
+          { src: '/events/material-hack-1.jpg', alt: 'Material Hack — Nucleate UK team' },
+          { src: '/events/material-hack-2.jpg', alt: 'Material Hack — networking' },
+          { src: '/events/material-hack-3.jpg', alt: 'Material Hack — audience' },
+        ],
+      },
     ],
   },
 ];
@@ -128,7 +140,7 @@ export const publications = [
   },
   {
     title: 'Designing minimal E. coli genomes using variational autoencoders (2024)',
-    note: 'First author — Accepted at Cell Systems',
+    note: 'First author — under final review at Cell Systems',
     href: 'https://www.biorxiv.org/content/10.1101/2024.10.22.619620v2',
   },
   {
@@ -152,6 +164,18 @@ export const projects = [
       'Open-source, local-first statistics and plotting app for researchers on macOS: a Swift library, CLI and SwiftUI app, with 156 tests and every statistical test checked against SciPy. Built solo from architecture and implementation to a demo with prospective researcher users that shaped the roadmap; approaching MVP.',
     tags: ['Swift', 'SwiftUI', 'Statistics', 'Open Source'],
     href: 'https://github.com/stacyshcherbakova/benchgraph',
+  },
+  {
+    name: 'Mini Self-Driving Lab',
+    description:
+      'Designed and built a desktop lab-automation prototype to learn hardware for AI-driven science: a low-cost colour-mixing robot, built from scratch in November 2026. An Arduino Uno controls 3 peristaltic pumps through motor driver boards on a separate 12V supply, and reads results from an RGB colour sensor. Wrote the Arduino firmware and a simple serial command protocol, with Python scripts to dispense precise volumes and read colours. Next step: a closed loop where an optimiser proposes mixes, measures them and learns towards a target colour.',
+    tags: ['Arduino (C++)', 'Python', 'pyserial', 'Motor drivers', 'I2C sensors', 'Soldering'],
+  },
+  {
+    name: 'Style Clone Fine-tune',
+    description:
+      'Fine-tuned Gemma 3 4B to reply in my own texting style, entirely on a single 12 GB RTX 5070. Parsed Telegram and WhatsApp exports into (conversation, my reply) pairs and trained a 4-bit QLoRA adapter with TRL, then added a DPO stage: sampled replies from the fine-tuned model, flagged defects automatically (invented dialogue turns, repetition, rambling) and trained the model to prefer the clean ones. Compared SFT against SFT+DPO on held-out chats by defect rate and reply length, then merged the adapter to GGUF to run locally through Ollama.',
+    tags: ['Python', 'PyTorch', 'QLoRA', 'DPO', 'Hugging Face', 'Ollama'],
   },
   {
     name: 'FluxAtlas',
@@ -180,7 +204,7 @@ export const researchProjects = [
     title: "Master's Thesis at Prof. Chris Barnes' Lab",
     dates: 'June 2024 – September 2024',
     description:
-      "Title: Minimal Bacterial Genomes using Generative Machine Learning Model. Built the data pipeline and trained variational autoencoders on about 5,500 bacterial genomes to design minimal E. coli genomes; University of Bristol collaborators tested the designs in silico in their whole-cell model. Led to a first-author paper accepted at Cell Systems and a co-authored follow-on on plasmid design with a DNA language model.",
+      "Title: Minimal Bacterial Genomes using Generative Machine Learning Model. Built the data pipeline and trained variational autoencoders on about 5,500 bacterial genomes to design minimal E. coli genomes; University of Bristol collaborators tested the designs in silico in their whole-cell model. Led to a first-author paper under final review at Cell Systems and a co-authored follow-on on plasmid design with a DNA language model.",
   },
   {
     title: "Summer Project at Dr. Charles Swanton's Lab, Francis Crick Institute",

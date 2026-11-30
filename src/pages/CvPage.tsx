@@ -41,25 +41,31 @@ export function CvPage() {
                 <p className="item-heading">{item.role} · {item.org}</p>
                 <p className="muted-line">{item.dates}</p>
                 <ul className="bullet-list">
-                  {item.bullets.map((bullet) => (
-                    <li key={bullet}>{bullet}</li>
-                  ))}
+                  {item.bullets.map((bullet) => {
+                    const text = typeof bullet === 'string' ? bullet : bullet.text;
+                    const images = typeof bullet === 'string' ? undefined : bullet.images;
+                    return (
+                      <li key={text}>
+                        {text}
+                        {images && images.length > 0 && (
+                          <div className="photo-strip">
+                            {images.map((image) => (
+                              <button
+                                key={image.src}
+                                type="button"
+                                className="photo-thumb"
+                                onClick={() => setLightbox(image)}
+                                aria-label={`Open image: ${image.alt}`}
+                              >
+                                <img src={image.src} alt={image.alt} loading="lazy" />
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                      </li>
+                    );
+                  })}
                 </ul>
-                {item.images && item.images.length > 0 && (
-                  <div className="photo-strip">
-                    {item.images.map((image) => (
-                      <button
-                        key={image.src}
-                        type="button"
-                        className="photo-thumb"
-                        onClick={() => setLightbox(image)}
-                        aria-label={`Open image: ${image.alt}`}
-                      >
-                        <img src={image.src} alt={image.alt} loading="lazy" />
-                      </button>
-                    ))}
-                  </div>
-                )}
               </div>
             ))}
           </div>
