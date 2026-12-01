@@ -4,8 +4,6 @@ export const site = {
   tagline: 'Building software @ The Institute of Cancer Reseach',
   intro:
     'Software engineer who works directly with non-technical users and ships to production: since 2022, scoping problems with researchers, building full-stack applications, deploying them behind enterprise single sign-on, and staying on as their technical contact. In my own projects I build LLM agents with tool use and the evals needed to trust them.',
-  currently: 'Leading and organising events for Nucleate UK — most recently EcoHack, following Material Hack.',
-  interests: 'Passionate about AI for science — using machine learning to accelerate scientific discovery, particularly in biology and medicine. Keen to contribute to and grow the AI for science and biotech community.',
   location: 'London, UK',
   contact: {
     email: 'stacyshcherbakova@gmail.com',
