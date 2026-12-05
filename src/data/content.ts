@@ -54,6 +54,7 @@ export const experience: ExperienceItem[] = [
     dates: 'April 2026 – Present',
     bullets: [
       'Lead and help organise events for Nucleate UK, supporting the biotech and life-sciences founder community in the UK.',
+      'Hosted a Nucleate UK salon at the ARIA-backed AI for Science Summit in Manchester.',
       {
         text: 'Organised EcoHack end to end: scoping the idea and the datasets for the AI track, sponsorship, catering and on-the-day logistics.',
         images: [
