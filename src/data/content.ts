@@ -51,7 +51,7 @@ export const experience: ExperienceItem[] = [
   {
     role: 'Lead',
     org: 'Nucleate UK',
-    dates: 'April 2026 – Present',
+    dates: 'January 2026 – Present',
     bullets: [
       'Lead and help organise events for Nucleate UK, supporting the biotech and life-sciences founder community in the UK.',
       'Hosted a Nucleate UK salon at the ARIA-backed AI for Science Summit in Manchester.',
